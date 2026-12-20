@@ -1,6 +1,6 @@
 # k-geometry-meshfix
 
-K1829 · 网格修复 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1829 · 网格修复 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 三角网格修复器，自动剔除重复顶点退化面片并统一翻转反向法线绕序，全部退化时明确标记无解。
 
@@ -11,7 +11,7 @@ K1829 · 网格修复 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import geometry_meshfix;`：
 
 ```sh
-k add kense-labs/k-geometry-meshfix --version "^0.1.0"
+k add kense-labs/k-geometry-meshfix --version "^0.1.1"
 k lock
 k audit
 ```
