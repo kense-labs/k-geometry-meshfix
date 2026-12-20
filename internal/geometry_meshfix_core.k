@@ -1,4 +1,4 @@
-namespace core;
+namespace geometry_meshfix_core;
 
 import std;
 

@@ -1,6 +1,6 @@
 package {
     name = "geometry_meshfix"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K1829 K 网格修复 (行业与生态 / 计算几何与工程图)"

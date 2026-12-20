@@ -1,7 +1,7 @@
 namespace geometry_meshfix;
 
 import std;
-import .internal.core;
+import .internal.geometry_meshfix_core;
 
 struct TriMesh {
     n: i64     = 0,
@@ -35,7 +35,7 @@ fn repair_mesh(m: TriMesh&) -> RepairReport {
         let va = m.a[i];
         let vb = m.b[i];
         let vc = m.c[i];
-        if core::is_degenerate_tri(va, vb, vc) {
+        if geometry_meshfix_core::is_degenerate_tri(va, vb, vc) {
             removed += 1;
         } else {
             // Canonicalize cyclic winding so smallest index is first, flip if b > c
