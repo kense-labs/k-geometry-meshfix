@@ -14,5 +14,11 @@ fn main() {
     let bad = geometry_meshfix::repair_mesh(deg);
     assert(!bad.ok && bad.rc == 2);
     assert(geometry_meshfix::meshfix_diagnostic(bad.rc) == "all_faces_degenerate");
+
+    var empty_m = geometry_meshfix::TriMesh { n: 0, .. };
+    let b1 = geometry_meshfix::repair_mesh(empty_m);
+    assert(!b1.ok && b1.rc == 1);
+    assert(geometry_meshfix::meshfix_diagnostic(0) == "ok");
+    assert(geometry_meshfix::meshfix_diagnostic(1) == "empty_mesh");
     print("E2E OK");
 }
