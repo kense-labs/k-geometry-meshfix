@@ -18,23 +18,25 @@ struct RepairReport {
     flipped_faces:      i64  = 0,
 }
 
-fn meshfix_diagnostic(rc: i64) -> const u8[:] {
+inline fn meshfix_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_mesh"; }
     return "all_faces_degenerate";
 }
 
-fn repair_mesh(m: TriMesh&) -> RepairReport {
+inline fn repair_mesh(m: TriMesh&) -> RepairReport {
     if m.n <= 0 || m.n > 16 {
         return RepairReport { ok: false, rc: 1, .. };
     }
     var kept:    i64 = 0;
     var removed: i64 = 0;
     var flipped: i64 = 0;
-    for i in 0..m.n {
-        let va = m.a[i];
-        let vb = m.b[i];
-        let vc = m.c[i];
+    let n = m.n;
+    for i in 0..n {
+        let ii = i & 15;
+        let va = m.a[ii];
+        let vb = m.b[ii];
+        let vc = m.c[ii];
         if geometry_meshfix_core::is_degenerate_tri(va, vb, vc) {
             removed += 1;
         } else {
@@ -44,7 +46,7 @@ fn repair_mesh(m: TriMesh&) -> RepairReport {
                 let tmp = nb; nb = nc; nc = tmp;
                 flipped += 1;
             }
-            m.a[kept] = na; m.b[kept] = nb; m.c[kept] = nc;
+            let ki = kept & 15; m.a[ki] = na; m.b[ki] = nb; m.c[ki] = nc;
             kept += 1;
         }
     }
